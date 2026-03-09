@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RPA Training Exercise</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --panel: #f6f7f9;
+        --ink: #1b1f24;
+        --muted: #6b7280;
+        --line: #e6e8ec;
+        --accent: #1d4ed8;
+        --accent-ink: #ffffff;
+        --soft-accent: #e8efff;
+        --success: #0f766e;
+        --warning: #b45309;
+        --danger: #b91c1c;
+        --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+        --radius-lg: 16px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+        --font-display: "Newsreader", "Times New Roman", serif;
+        --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        min-height: 100vh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 20px;
+      }
+
+      .login-shell {
+        display: grid;
+        grid-template-columns: minmax(280px, 360px) minmax(320px, 520px);
+        gap: 32px;
+        align-items: center;
+        max-width: 980px;
+        width: 100%;
+      }
+
+      .login-card {
+        background: var(--panel);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        box-shadow: var(--shadow);
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--soft-accent);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand-logo {
+        width: 140px;
+        height: auto;
+        display: block;
+        margin-bottom: 16px;
+      }
+
+      .login-title {
+        font-family: var(--font-display);
+        font-size: clamp(28px, 3vw, 36px);
+        margin: 18px 0 8px;
+      }
+
+      .login-subtitle {
+        color: var(--muted);
+        margin: 0 0 24px;
+        line-height: 1.5;
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      input,
+      select,
+      button,
+      textarea {
+        font-family: inherit;
+      }
+
+      input,
+      select,
+      textarea {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        padding: 12px 14px;
+        font-size: 14px;
+        background: #fff;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 2px solid rgba(29, 78, 216, 0.2);
+        border-color: var(--accent);
+      }
+
+      .primary-btn {
+        border: none;
+        background: var(--accent);
+        color: var(--accent-ink);
+        padding: 12px 16px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .primary-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px rgba(29, 78, 216, 0.25);
+      }
+
+      .error-text {
+        color: var(--danger);
+        font-size: 13px;
+        margin-top: 10px;
+      }
+
+      .login-visual {
+        padding: 32px;
+      }
+
+      .login-visual h2 {
+        font-family: var(--font-display);
+        font-size: clamp(30px, 3vw, 40px);
+        margin-bottom: 16px;
+      }
+
+      .login-visual p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .stat-grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        gap: 16px;
+      }
+
+      .stat-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        background: #fff;
+      }
+
+      .stat-card h3 {
+        margin: 0;
+        font-size: 20px;
+        font-family: var(--font-display);
+      }
+
+      .stat-card span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .app-shell {
+        display: none;
+        min-height: 100vh;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background: var(--panel);
+        border-right: 1px solid var(--line);
+        padding: 28px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .logo {
+        font-family: var(--font-display);
+        font-size: 22px;
+        letter-spacing: 0.04em;
+      }
+
+      .logo img {
+        width: 120px;
+        height: auto;
+        display: block;
+      }
+
+      .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav button {
+        border: 1px solid transparent;
+        background: transparent;
+        text-align: left;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .nav button.active {
+        background: #fff;
+        border-color: var(--line);
+        color: var(--ink);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      }
+
+      .nav .badge {
+        display: inline-block;
+        margin-left: 8px;
+        background: var(--soft-accent);
+        color: var(--accent);
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .content {
+        padding: 32px 40px;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .header h1 {
+        font-family: var(--font-display);
+        margin: 0;
+        font-size: 32px;
+      }
+
+      .header p {
+        margin: 6px 0 0;
+        color: var(--muted);
+      }
+
+      .pill {
+        border-radius: 999px;
+        padding: 6px 12px;
+        background: var(--soft-accent);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-start;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .search-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .search-row input {
+        flex: 1;
+      }
+
+      .result-card {
+        margin-top: 20px;
+        border: 1px dashed var(--line);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        background: #fbfbfd;
+      }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .table-wrap {
+        overflow: hidden;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      thead {
+        background: var(--panel);
+      }
+
+      th,
+      td {
+        padding: 12px 10px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+
+      tbody tr:nth-child(even) {
+        background: #fbfbfd;
+      }
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        align-items: center;
+        margin-top: 18px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .pagination button {
+        border: none;
+        background: transparent;
+        color: var(--accent);
+        font-weight: 600;
+        cursor: pointer;
+        padding: 6px 10px;
+      }
+
+      .table-action-btn {
+        border: none;
+        background: var(--soft-accent);
+        color: var(--accent);
+        font-weight: 600;
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 999px;
+      }
+
+      .pagination button:disabled {
+        color: var(--muted);
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 960px) {
+        .login-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          border-right: none;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+
+        .content {
+          padding: 24px;
+        }
+
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .result-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .result-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="loginView" class="page">
+        <div class="login-shell">
+          <div class="login-card">
+            <img
+              class="brand-logo"
+              src="https://res.cloudinary.com/deij4dtxa/image/upload/v1754909512/Skybots_Logo_30_o2bxbw.png"
+              alt="Company logo"
+            />
+            <span class="brand-pill">Serverless Ledger</span>
+            <h1 class="login-title">RPA Training Exercise</h1>
+            <p class="login-subtitle">
+              A streamlined accounting workspace to log sales, track reps, and
+              audit performance with confidence.
+            </p>
+            <form id="loginForm">
+              <div class="input-group">
+                <label for="loginEmail">Email</label>
+                <input
+                  id="loginEmail"
+                  type="email"
+                  value="admin@example.com"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="loginPassword">Password</label>
+                <input
+                  id="loginPassword"
+                  type="password"
+                  value="admin123"
+                  required
+                />
+              </div>
+              <button class="primary-btn" type="submit">Login</button>
+              <div id="loginError" class="error-text" role="alert"></div>
+            </form>
+          </div>
+          <div class="login-visual">
+            <h2>Built for precision finance teams.</h2>
+            <p>
+              Capture sales transactions, validate GST inclusivity, and surface
+              every entry in a clean, paginated ledger.
+            </p>
+            <div class="stat-grid">
+              <div class="stat-card">
+                <h3>23</h3>
+                <span>Seeded Transactions</span>
+              </div>
+              <div class="stat-card">
+                <h3>5</h3>
+                <span>Rows per Page</span>
+              </div>
+              <div class="stat-card">
+                <h3>0.3s</h3>
+                <span>Instant Search</span>
+              </div>
+              <div class="stat-card">
+                <h3>100%</h3>
+                <span>Serverless</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="appShell" class="app-shell">
+        <div class="layout">
+          <aside class="sidebar">
+            <div>
+              <div class="logo">
+                <img
+                  src="https://res.cloudinary.com/deij4dtxa/image/upload/v1754909512/Skybots_Logo_30_o2bxbw.png"
+                  alt="Company logo"
+                />
+              </div>
+              <div class="muted" style="font-size: 12px; margin-top: 6px">
+                Sales Operations
+              </div>
+            </div>
+            <nav class="nav">
+              <button data-view="entry" class="active">
+                Data Entry <span class="badge">New</span>
+              </button>
+              <button data-view="search">Search Entry</button>
+              <button data-view="table">Table Summary</button>
+            </nav>
+            <div class="sidebar-footer">Session storage active</div>
+          </aside>
+
+          <div class="content">
+            <header class="header">
+              <div>
+                <h1 id="viewTitle">Data Entry</h1>
+                <p id="viewSubtitle">Record a new customer transaction.</p>
+              </div>
+              <span class="pill" id="entryCountPill">0 entries</span>
+            </header>
+
+            <div id="view-entry" class="view panel">
+              <form id="entryForm">
+                <div class="grid-2">
+                  <div class="input-group">
+                    <label for="customerName">Customer name</label>
+                    <input id="customerName" type="text" required />
+                  </div>
+                  <div class="input-group">
+                    <label for="salesNumber">Sales number</label>
+                    <input id="salesNumber" type="text" required />
+                  </div>
+                  <div class="input-group">
+                    <label for="salesAmount">Sales amount</label>
+                    <input
+                      id="salesAmount"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+                  <div class="input-group">
+                    <label for="salesDate">Date</label>
+                    <input
+                      id="salesDate"
+                      type="text"
+                      required
+                    />
+                  </div>
+                  <div class="input-group">
+                    <label for="salesRep">Sales Rep</label>
+                    <input id="salesRep" type="text" required />
+                  </div>
+                  <div class="input-group">
+                    <label for="gstInclusive">Inclusive of GST</label>
+                    <select id="gstInclusive" required>
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                      <option value="na">N/A</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="primary-btn" type="submit">Save entry</button>
+                  <span id="entryStatus" class="muted"></span>
+                </div>
+              </form>
+            </div>
+
+            <div id="view-search" class="view panel" style="display: none">
+              <div class="search-row">
+                <input
+                  id="searchInput"
+                  type="text"
+                  placeholder="Enter sales number"
+                />
+                <button class="primary-btn" id="searchBtn">Search</button>
+              </div>
+              <div id="searchResult" class="result-card" style="display: none">
+                <div class="result-grid" id="resultGrid"></div>
+              </div>
+              <div id="searchEmpty" class="muted" style="margin-top: 18px">
+                Enter a sales number to locate a transaction.
+              </div>
+            </div>
+
+            <div id="view-table" class="view panel" style="display: none">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Sales #</th>
+                      <th>Amount</th>
+                      <th>Date</th>
+                      <th>Sales Rep</th>
+                      <th>GST Inclusive</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tableBody"></tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <button id="prevPage"><- Previous</button>
+                <span id="pageIndicator">Page 1</span>
+                <button id="nextPage">Next -></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const STORAGE_KEY = "entries_v1";
+      const DEFAULT_EMAIL = "admin@example.com";
+      const DEFAULT_PASSWORD = "admin123";
+      const PAGE_SIZE = 5;
+
+      const loginView = document.getElementById("loginView");
+      const appShell = document.getElementById("appShell");
+      const loginForm = document.getElementById("loginForm");
+      const loginError = document.getElementById("loginError");
+      const entryCountPill = document.getElementById("entryCountPill");
+      const entryForm = document.getElementById("entryForm");
+      const entryStatus = document.getElementById("entryStatus");
+      const tableBody = document.getElementById("tableBody");
+      const pageIndicator = document.getElementById("pageIndicator");
+      const prevPageBtn = document.getElementById("prevPage");
+      const nextPageBtn = document.getElementById("nextPage");
+      const searchBtn = document.getElementById("searchBtn");
+      const searchInput = document.getElementById("searchInput");
+      const searchResult = document.getElementById("searchResult");
+      const resultGrid = document.getElementById("resultGrid");
+      const searchEmpty = document.getElementById("searchEmpty");
+      const navButtons = document.querySelectorAll(".nav button");
+      const views = document.querySelectorAll(".view");
+      const viewTitle = document.getElementById("viewTitle");
+      const viewSubtitle = document.getElementById("viewSubtitle");
+
+      let entries = [];
+      let currentPage = 1;
+
+      const viewCopy = {
+        entry: {
+          title: "Data Entry",
+          subtitle: "Record a new customer transaction.",
+        },
+        search: {
+          title: "Search Entry",
+          subtitle: "Find sales details by sales number.",
+        },
+        table: {
+          title: "Table Summary",
+          subtitle: "Review every transaction in chronological order.",
+        },
+      };
+
+      function seedEntries() {
+        const stored = sessionStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          entries = JSON.parse(stored);
+          return;
+        }
+
+        const reps = ["A. Tan", "J. Lim", "S. Ng", "P. Koh", "L. Wong"];
+        const customers = [
+          "Orchid Trading",
+          "Merlion Foods",
+          "Sunrise Health",
+          "Nova Logistics",
+          "Pacific Wear",
+          "Lumen Devices",
+          "Crestview Retail",
+          "Ion Analytics",
+          "Metro Interiors",
+          "Nimbus Labs",
+        ];
+        const baseDate = new Date();
+
+        entries = Array.from({ length: 23 }, (_, index) => {
+          const date = new Date(baseDate);
+          date.setDate(baseDate.getDate() - index * 2);
+          return {
+            customerName: customers[index % customers.length],
+            salesNumber: `SN-${2300 + index}`,
+            salesAmount: Number((Math.random() * 9000 + 750).toFixed(2)),
+            date: date
+              .toLocaleDateString("en-GB")
+              .split("/")
+              .join("-"),
+            salesRep: reps[index % reps.length],
+            gstInclusive: index % 5 === 0 ? "na" : index % 3 !== 0,
+            createdAt: Date.now() - index * 1000000,
+          };
+        });
+
+        persistEntries();
+      }
+
+      function persistEntries() {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        updateEntryCount();
+      }
+
+      function updateEntryCount() {
+        entryCountPill.textContent = `${entries.length} entries`;
+      }
+
+      function formatCurrency(value) {
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: 2,
+        }).format(value);
+      }
+
+      function renderTable() {
+        const totalPages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
+        if (currentPage > totalPages) {
+          currentPage = totalPages;
+        }
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageEntries = entries.slice(start, start + PAGE_SIZE);
+
+        tableBody.innerHTML = pageEntries
+          .map(
+            (entry) => `
+              <tr>
+                <td>${entry.customerName}</td>
+                <td>${entry.salesNumber}</td>
+                <td>${formatCurrency(entry.salesAmount)}</td>
+                <td>${entry.date}</td>
+                <td>${entry.salesRep}</td>
+                <td>${formatGst(entry.gstInclusive)}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="table-action-btn"
+                    data-created-at="${entry.createdAt}"
+                  >
+                    Download
+                  </button>
+                </td>
+              </tr>
+            `
+          )
+          .join("");
+
+        pageIndicator.textContent = `Page ${currentPage}`;
+        prevPageBtn.disabled = currentPage === 1;
+        nextPageBtn.disabled = currentPage === totalPages;
+      }
+
+      function showView(viewName) {
+        views.forEach((view) => {
+          view.style.display = view.id === `view-${viewName}` ? "block" : "none";
+        });
+
+        navButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === viewName);
+        });
+
+        viewTitle.textContent = viewCopy[viewName].title;
+        viewSubtitle.textContent = viewCopy[viewName].subtitle;
+      }
+
+      function showSearchResult(entry) {
+        if (!entry) {
+          searchResult.style.display = "none";
+          resultGrid.innerHTML = "";
+          searchEmpty.textContent = "No matching sales number found.";
+          return;
+        }
+
+        searchEmpty.textContent = "";
+        searchResult.style.display = "block";
+        resultGrid.innerHTML = `
+          <div>
+            <strong>Customer</strong>
+            <div>${entry.customerName}</div>
+          </div>
+          <div>
+            <strong>Sales #</strong>
+            <div>${entry.salesNumber}</div>
+          </div>
+          <div>
+            <strong>Amount</strong>
+            <div>${formatCurrency(entry.salesAmount)}</div>
+          </div>
+          <div>
+            <strong>Date</strong>
+            <div>${entry.date}</div>
+          </div>
+          <div>
+            <strong>Sales Rep</strong>
+            <div>${entry.salesRep}</div>
+          </div>
+          <div>
+            <strong>GST Inclusive</strong>
+            <div>${formatGst(entry.gstInclusive)}</div>
+          </div>
+        `;
+      }
+
+      function handleSearch() {
+        const query = searchInput.value.trim();
+        if (!query) {
+          searchResult.style.display = "none";
+          resultGrid.innerHTML = "";
+          searchEmpty.textContent = "Enter a sales number to locate a transaction.";
+          return;
+        }
+
+        const match = entries.find((entry) => entry.salesNumber === query);
+        showSearchResult(match);
+      }
+
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        if (email === DEFAULT_EMAIL && password === DEFAULT_PASSWORD) {
+          loginError.textContent = "";
+          loginView.style.display = "none";
+          appShell.style.display = "block";
+          showView("entry");
+          renderTable();
+        } else {
+          loginError.textContent = "Invalid credentials. Try admin@example.com.";
+        }
+      });
+
+      entryForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const newEntry = {
+          customerName: document.getElementById("customerName").value.trim(),
+          salesNumber: document.getElementById("salesNumber").value.trim(),
+          salesAmount: Number(
+            document.getElementById("salesAmount").value.trim()
+          ),
+          date: document.getElementById("salesDate").value,
+          salesRep: document.getElementById("salesRep").value.trim(),
+          gstInclusive: document.getElementById("gstInclusive").value,
+          createdAt: Date.now(),
+        };
+
+        if (
+          !newEntry.customerName ||
+          !newEntry.salesNumber ||
+          !newEntry.salesAmount ||
+          !newEntry.date ||
+          !newEntry.salesRep
+        ) {
+          entryStatus.textContent = "Please fill in all required fields.";
+          entryStatus.style.color = "var(--danger)";
+          return;
+        }
+
+        entries.unshift(newEntry);
+        persistEntries();
+        renderTable();
+        entryForm.reset();
+        entryStatus.textContent = "Entry saved to session storage.";
+        entryStatus.style.color = "var(--success)";
+        setTimeout(() => {
+          entryStatus.textContent = "";
+        }, 2000);
+      });
+
+      prevPageBtn.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage -= 1;
+          renderTable();
+        }
+      });
+
+      nextPageBtn.addEventListener("click", () => {
+        const totalPages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
+        if (currentPage < totalPages) {
+          currentPage += 1;
+          renderTable();
+        }
+      });
+
+      searchBtn.addEventListener("click", handleSearch);
+      searchInput.addEventListener("keypress", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          handleSearch();
+        }
+      });
+
+      function formatGst(value) {
+        if (value === "na") {
+          return "N/A";
+        }
+        if (value === "true" || value === true) {
+          return "Yes";
+        }
+        return "No";
+      }
+
+      function escapeXml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function downloadEntryAsExcel(entry) {
+        const headers = [
+          "Customer",
+          "Sales #",
+          "Amount",
+          "Date",
+          "Sales Rep",
+          "GST Inclusive",
+        ];
+        const row = [
+          entry.customerName,
+          entry.salesNumber,
+          entry.salesAmount,
+          entry.date,
+          entry.salesRep,
+          formatGst(entry.gstInclusive),
+        ];
+
+        const xml = `<?xml version="1.0"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="Sheet1">
+  <Table>
+   <Row>${headers
+     .map((header) => `<Cell><Data ss:Type="String">${escapeXml(header)}</Data></Cell>`)
+     .join("")}</Row>
+   <Row>${row
+     .map((cell) => `<Cell><Data ss:Type="String">${escapeXml(cell)}</Data></Cell>`)
+     .join("")}</Row>
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+        const blob = new Blob([xml], {
+          type: "application/vnd.ms-excel",
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${entry.salesNumber || "entry"}.xls`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showView(btn.dataset.view);
+          if (btn.dataset.view === "table") {
+            renderTable();
+          }
+        });
+      });
+
+      tableBody.addEventListener("click", (event) => {
+        const button = event.target.closest(".table-action-btn");
+        if (!button) {
+          return;
+        }
+
+        const createdAt = Number(button.dataset.createdAt);
+        const entry = entries.find((item) => item.createdAt === createdAt);
+        if (entry) {
+          downloadEntryAsExcel(entry);
+        }
+      });
+
+      seedEntries();
+      updateEntryCount();
+    </script>
+  </body>
+</html>
